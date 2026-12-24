@@ -1,0 +1,1137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111e18">
+  <meta name="description" content="在雪落与灯亮之间，送上一句圣诞快乐。">
+  <title>圣诞快乐 · 一封冬日来信</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --gold: #e4bf82;
+      --cream: #fff2dc;
+      --muted: #c8c4ae;
+      --line: #d8b77b42;
+      --serif: Georgia, "Songti SC", "STSong", "SimSun", serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      background: radial-gradient(ellipse at 62% 45%, #243326 0%, #16251d 40%, #0d1914 85%);
+      color: var(--cream);
+      font: 15px/1.6 system-ui, "Microsoft YaHei", sans-serif;
+    }
+    .page {
+      position: relative;
+      z-index: 1;
+      width: min(100% - 96px, 1120px);
+      margin-inline: auto;
+    }
+    .masthead, .footer { display: flex; align-items: center; justify-content: space-between; }
+    .masthead { padding-block: 21px; border-bottom: 1px solid var(--line); }
+    .signature { display: flex; align-items: center; gap: 12px; letter-spacing: .18em; }
+    .signature-icon {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--gold);
+      font-size: 19px;
+      line-height: 1;
+    }
+    button { color: inherit; font: inherit; cursor: pointer; }
+    button:focus-visible { outline: 2px solid var(--gold); outline-offset: 5px; }
+    .snow-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 13px;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      background: #17251e;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .snow-toggle span:first-child { color: var(--gold); }
+    .snow-toggle:hover { border-color: var(--gold); }
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr .94fr;
+      align-items: center;
+      gap: clamp(35px, 6vw, 92px);
+      padding: 35px 0;
+    }
+    .message { padding-left: clamp(0px, 2vw, 29px); }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 21px;
+      color: var(--gold);
+      font-size: 12px;
+      letter-spacing: .23em;
+    }
+    .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--gold); }
+    h1 {
+      margin: 0;
+      font: 700 clamp(44px, 6.1vw, 88px)/1.12 var(--serif);
+      letter-spacing: .035em;
+      white-space: nowrap;
+    }
+    .english {
+      margin: 10px 0 22px;
+      color: var(--gold);
+      font: italic clamp(25px, 3.25vw, 45px)/1.1 var(--serif);
+    }
+    .wish {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: clamp(14px, 1.3vw, 17px);
+      line-height: 1.95;
+      letter-spacing: .055em;
+    }
+    .clock {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      width: min(100%, 340px);
+      padding: 12px 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #ffffff07;
+    }
+    .dial {
+      position: relative;
+      flex: 0 0 61px;
+      height: 61px;
+      border: 1px solid #a88a58;
+      border-radius: 50%;
+      background: #17221b;
+    }
+    .tick {
+      position: absolute;
+      inset: 3px 29px;
+      width: 1px;
+      transform: rotate(var(--turn));
+      background: linear-gradient(var(--gold) 3px, transparent 3px);
+      opacity: .75;
+    }
+    .hand {
+      position: absolute;
+      bottom: 50%;
+      left: 50%;
+      width: 2px;
+      height: var(--length);
+      border-radius: 99px;
+      background: var(--ink, var(--cream));
+      transform: translateX(-50%) rotate(var(--angle, 0deg));
+      transform-origin: 50% 100%;
+    }
+    .hour { --length: 14px; }
+    .minute { --length: 20px; }
+    .second { --length: 23px; --ink: #df896c; width: 1px; }
+    .dial::after {
+      content: "";
+      position: absolute;
+      inset: 50% auto auto 50%;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+      transform: translate(-50%, -50%);
+    }
+    .clock-label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--gold);
+      font-size: 11px;
+      letter-spacing: .12em;
+    }
+    .clock-label::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #acc797; }
+    #digital {
+      display: block;
+      margin-block: 2px;
+      font: 32px/1.05 var(--serif);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    #date { display: block; color: var(--muted); font-size: 12px; }
+    .actions { position: relative; margin-top: 22px; }
+    .copy-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 21px;
+      border: 1px solid #d28974;
+      border-radius: 7px;
+      background: #89392e;
+      box-shadow: 0 5px 15px #0003;
+      font-weight: 650;
+      letter-spacing: .04em;
+    }
+    .copy-button:hover { background: #a64a3c; }
+    .copy-button span { color: #ffe0a5; }
+    .status {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      margin: 3px 0 0;
+      color: var(--gold);
+      font-size: 12px;
+    }
+    .portrait {
+      position: relative;
+      width: min(100%, 458px);
+      justify-self: end;
+      margin: 0;
+      padding: 9px;
+      border: 1px solid #bd9a6063;
+      border-radius: 49% 49% 12px 12px / 21% 21% 12px 12px;
+      box-shadow: 0 14px 60px #0005;
+    }
+    .portrait canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 480 / 620;
+      border-radius: inherit;
+      background: #111f19;
+    }
+    .portrait canvas[data-renderer="webgl"] {
+      background:
+        radial-gradient(ellipse 39% 5% at 50% 91%, #060d0ab8, transparent),
+        radial-gradient(ellipse at 21% 27%, #50513b 0%, #333c30 38%, #17241e 76%, #111d18 100%);
+    }
+    .light-toggle {
+      position: absolute;
+      right: 21px;
+      bottom: 21px;
+      background: #14231deb;
+    }
+    .light-toggle[hidden] { display: none; }
+    .footer {
+      gap: 12px;
+      padding-block: 15px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: .10em;
+    }
+    .footer span:last-child { color: var(--gold); font-family: var(--serif); font-style: italic; }
+    .snow {
+      position: fixed;
+      z-index: 2;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .flake {
+      position: absolute;
+      top: 0;
+      left: var(--left);
+      width: var(--size);
+      height: var(--size);
+      border-radius: 50%;
+      background: #fff6db;
+      opacity: var(--opacity);
+      animation: snowfall var(--duration) var(--delay) linear infinite;
+    }
+    .snow[hidden] { display: none; }
+    @keyframes snowfall {
+      from { transform: translate3d(0, -8vh, 0); }
+      to { transform: translate3d(var(--drift), 104vh, 0); }
+    }
+    dialog {
+      width: min(88vw, 420px);
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #1e2c23;
+      color: var(--cream);
+    }
+    dialog::backdrop { background: #0009; }
+    dialog textarea {
+      width: 100%;
+      margin-block: 10px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #101b15;
+      color: inherit;
+      font: inherit;
+    }
+    @media (max-width: 790px) {
+      .page { width: min(100% - 40px, 580px); }
+      .masthead { padding-block: 15px; }
+      .hero { grid-template-columns: 1fr; gap: 32px; padding-block: 36px 22px; }
+      .message { padding-left: 0; }
+      h1 { font-size: clamp(46px, 9.6vw, 72px); }
+      .english { margin-bottom: 17px; }
+      .eyebrow { margin-bottom: 15px; }
+      .wish { margin-bottom: 17px; }
+      .actions { margin-top: 15px; }
+      .portrait { width: min(100%, 430px); justify-self: center; }
+    }
+    @media (max-width: 365px) {
+      .page { width: calc(100% - 30px); }
+      .wish { letter-spacing: 0; }
+      .footer { letter-spacing: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="snow" aria-hidden="true" hidden></div>
+  <div class="page">
+    <header class="masthead">
+      <div class="signature"><span class="signature-icon" aria-hidden="true">✦</span>冬日来信</div>
+      <button class="snow-toggle" type="button" aria-pressed="false" aria-label="雪花动画">
+        <span aria-hidden="true">❄</span><span id="snow-label" aria-hidden="true">开启飘雪</span>
+      </button>
+    </header>
+    <main class="hero">
+      <section class="message" aria-labelledby="greeting">
+        <p class="eyebrow">送给此刻的你</p>
+        <h1 id="greeting">圣诞快乐</h1>
+        <p class="english" lang="en">Merry Christmas</p>
+        <p class="wish">愿这个冬天，有人为你留一盏灯。<br>愿你与喜欢的人相聚，平安、自在，笑声常在。</p>
+        <div class="clock">
+          <div class="dial" aria-hidden="true">
+            <i class="hand hour"></i><i class="hand minute"></i><i class="hand second"></i>
+          </div>
+          <div>
+            <span class="clock-label">当地时间</span>
+            <time id="digital"></time>
+            <time id="date"></time>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="copy-button" type="button" id="copy"><span aria-hidden="true">✦</span>复制祝福</button>
+          <p class="status" role="status"></p>
+        </div>
+      </section>
+      <figure class="portrait">
+        <canvas id="christmas-tree" width="480" height="620" role="img" aria-label="立体松枝上挂着彩球，暖金色光带从树底向树顶环绕">
+          一棵挂着金色星星和彩球的圣诞树。
+        </canvas>
+        <button class="snow-toggle light-toggle" type="button" id="light-toggle" aria-label="圣诞树动画" aria-pressed="false" hidden>
+          <span aria-hidden="true">✧</span><span id="light-label" aria-hidden="true">播放动画</span>
+        </button>
+      </figure>
+    </main>
+    <footer class="footer">
+      <span>愿你有个温暖的圣诞节</span>
+      <span lang="en">With love, always. ✧</span>
+    </footer>
+  </div>
+  <dialog id="copy-dialog" aria-labelledby="copy-title">
+    <label id="copy-title" for="copy-text">长按或选中下方文字，即可复制祝福。</label>
+    <textarea id="copy-text" readonly rows="4"></textarea>
+    <form method="dialog"><button class="snow-toggle">关闭</button></form>
+  </dialog>
+  <script>
+    const digital = document.querySelector("#digital");
+    const date = document.querySelector("#date");
+    const dial = document.querySelector(".dial");
+    const [hourHand, minuteHand, secondHand] = dial.querySelectorAll(".hand");
+    const dateFormatter = new Intl.DateTimeFormat("zh-CN", {
+      year: "numeric", month: "long", day: "numeric", weekday: "long"
+    });
+    const twoDigits = value => String(value).padStart(2, "0");
+
+    for (let index = 0; index < 12; index++) {
+      const tick = document.createElement("i");
+      tick.className = "tick";
+      tick.style.setProperty("--turn", `${index * 30}deg`);
+      dial.prepend(tick);
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const hours = now.getHours();
+      const minutes = now.getMinutes();
+      const seconds = now.getSeconds();
+      const time = [hours, minutes, seconds].map(twoDigits).join(":");
+      const localDate = [now.getFullYear(), twoDigits(now.getMonth() + 1), twoDigits(now.getDate())].join("-");
+      digital.textContent = time;
+      digital.dateTime = time;
+      if (date.dateTime !== localDate) {
+        date.textContent = dateFormatter.format(now);
+        date.dateTime = localDate;
+      }
+      hourHand.style.setProperty("--angle", `${(hours % 12 + minutes / 60) * 30}deg`);
+      minuteHand.style.setProperty("--angle", `${(minutes + seconds / 60) * 6}deg`);
+      secondHand.style.setProperty("--angle", `${seconds * 6}deg`);
+    }
+
+    updateClock();
+    setInterval(updateClock, 250);
+
+    const snow = document.querySelector(".snow");
+    const snowToggle = document.querySelector(".snow-toggle");
+    const snowLabel = document.querySelector("#snow-label");
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+    function setSnow(enabled) {
+      if (enabled && !snow.firstChild) {
+        for (let index = 0; index < 37; index++) {
+          const flake = document.createElement("i");
+          const duration = 9 + Math.random() * 15;
+          flake.className = "flake";
+          flake.style.setProperty("--left", `${Math.random() * 100}%`);
+          flake.style.setProperty("--size", `${1 + Math.random() * 3}px`);
+          flake.style.setProperty("--opacity", 0.22 + Math.random() * 0.48);
+          flake.style.setProperty("--duration", `${duration}s`);
+          flake.style.setProperty("--delay", `${-Math.random() * duration}s`);
+          flake.style.setProperty("--drift", `${Math.random() * 105 - 53}px`);
+          snow.append(flake);
+        }
+      }
+      snow.hidden = !enabled;
+      snowToggle.setAttribute("aria-pressed", String(enabled));
+      snowLabel.textContent = enabled ? "关闭飘雪" : "开启飘雪";
+    }
+
+    setSnow(!reducedMotion.matches);
+    reducedMotion.addEventListener("change", event => setSnow(!event.matches));
+    snowToggle.addEventListener("click", () => setSnow(snow.hidden));
+
+    function createTreeScene(canvas) {
+      const gl = canvas.getContext("webgl", {alpha: true, antialias: true, preserveDrawingBuffer: true});
+      if (!gl) return null;
+
+      const vertexSource = `
+        attribute vec3 position;
+        attribute vec3 normal;
+        attribute vec3 color;
+        attribute float finish;
+        uniform float aspect;
+        uniform float yaw;
+        varying vec3 surface;
+        varying vec3 direction;
+        varying vec3 eyeRay;
+        varying float gloss;
+        void main() {
+          float s = sin(yaw);
+          float c = cos(yaw);
+          mat3 rotation = mat3(c, 0., -s, 0., 1., 0., s, 0., c);
+          vec3 p = rotation * position;
+          vec3 n = rotation * normal;
+          vec3 viewed = vec3(p.x, p.y * .996 - p.z * .09, p.z * .996 + p.y * .09);
+          float distance = 6.8 - viewed.z;
+          gl_Position = vec4(viewed.x * 2.60 / aspect, (viewed.y - .085) * 2.60,
+                             1.0243 * distance - .6073, distance);
+          surface = color;
+          direction = n;
+          eyeRay = vec3(-p.x, .61 - p.y, 6.8 - p.z);
+          gloss = finish;
+        }
+      `;
+      const fragmentSource = `
+        precision mediump float;
+        varying vec3 surface;
+        varying vec3 direction;
+        varying vec3 eyeRay;
+        varying float gloss;
+        uniform bool lightRibbon;
+        void main() {
+          if (lightRibbon) {
+            gl_FragColor = vec4(surface, gloss);
+            return;
+          }
+          vec3 n = normalize(direction);
+          vec3 view = normalize(eyeRay);
+          vec3 key = normalize(vec3(-.64, .76, .58));
+          vec3 fill = normalize(vec3(.7, .24, -.49));
+          float diffuse = max(dot(n, key), 0.);
+          float bounce = max(dot(n, fill), 0.);
+          float highlight = pow(max(dot(n, normalize(key + view)), 0.), mix(13., 45., gloss));
+          float rim = pow(1. - max(dot(n, view), 0.), 2.);
+          vec3 tone = surface * (vec3(.49, .56, .53) + diffuse * vec3(.8, .72, .56) + bounce * .31);
+          tone += highlight * gloss * vec3(.88, .76, .58);
+          tone += rim * gloss * vec3(.10, .13, .12);
+          gl_FragColor = vec4(tone, 1.);
+        }
+      `;
+      function compile(type, source) {
+        const shader = gl.createShader(type);
+        gl.shaderSource(shader, source);
+        gl.compileShader(shader);
+        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader));
+        return shader;
+      }
+
+      const program = gl.createProgram();
+      gl.attachShader(program, compile(gl.VERTEX_SHADER, vertexSource));
+      gl.attachShader(program, compile(gl.FRAGMENT_SHADER, fragmentSource));
+      gl.linkProgram(program);
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
+      gl.useProgram(program);
+      const aspect = gl.getUniformLocation(program, "aspect");
+      const yaw = gl.getUniformLocation(program, "yaw");
+      const lightRibbon = gl.getUniformLocation(program, "lightRibbon");
+      const attributes = ["position", "normal", "color", "finish"].map(name => gl.getAttribLocation(program, name));
+      for (const attribute of attributes) gl.enableVertexAttribArray(attribute);
+
+      const fullTurn = Math.PI * 2;
+      const mesh = [];
+      const pine = [[.25, .48, .35], [.32, .56, .39], [.37, .60, .43], [.43, .64, .48]];
+      const wood = [.34, .255, .16];
+      const gold = [.78, .60, .32];
+      const baubles = [
+        [.80, .34, .28], [.74, .54, .29], [.39, .63, .69], [.83, .75, .47],
+        [.64, .39, .52], [.47, .64, .47], [.78, .73, .62]
+      ];
+      let seed = 122425;
+      const random = () => {
+        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+        return seed / 4294967296;
+      };
+      const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+      const subtract = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+      const scale = (v, k) => [v[0] * k, v[1] * k, v[2] * k];
+      const mix = (a, b, t) => add(scale(a, 1 - t), scale(b, t));
+      const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+      const unit = v => scale(v, 1 / (Math.hypot(...v) || 1));
+
+      function vertex(target, p, n, color, finish) {
+        target.push(...p, ...n, ...color, finish);
+      }
+
+      function face(a, b, c, color, finish) {
+        const n = unit(cross(subtract(b, a), subtract(c, a)));
+        for (const p of [a, b, c]) vertex(mesh, p, n, color, finish);
+      }
+
+      function tube(start, end, radius, endRadius, color, finish = .05) {
+        const along = unit(subtract(end, start));
+        const u = unit(cross(along, Math.abs(along[1]) > .9 ? [1, 0, 0] : [0, 1, 0]));
+        const v = cross(along, u);
+        for (let side = 0; side < 5; side++) {
+          const angle = fullTurn * side / 5;
+          const next = fullTurn * (side + 1) / 5;
+          const n = add(scale(u, Math.cos(angle)), scale(v, Math.sin(angle)));
+          const m = add(scale(u, Math.cos(next)), scale(v, Math.sin(next)));
+          const a = add(start, scale(n, radius));
+          const b = add(end, scale(n, endRadius));
+          const c = add(end, scale(m, endRadius));
+          const d = add(start, scale(m, radius));
+          vertex(mesh, a, n, color, finish);
+          vertex(mesh, b, n, color, finish);
+          vertex(mesh, c, m, color, finish);
+          vertex(mesh, a, n, color, finish);
+          vertex(mesh, c, m, color, finish);
+          vertex(mesh, d, m, color, finish);
+        }
+      }
+
+      function lathe(center, profile, color, finish, sides = 16) {
+        function point(row, angle) {
+          const [y, radius] = profile[row];
+          const below = profile[Math.max(0, row - 1)];
+          const above = profile[Math.min(profile.length - 1, row + 1)];
+          const sin = Math.sin(angle);
+          const cos = Math.cos(angle);
+          const p = add(center, [radius * cos, y, radius * sin]);
+          const normal = unit([(above[0] - below[0]) * cos, below[1] - above[1], (above[0] - below[0]) * sin]);
+          vertex(mesh, p, normal, color, finish);
+        }
+        for (let row = 0; row < profile.length - 1; row++) {
+          for (let side = 0; side < sides; side++) {
+            const a = fullTurn * side / sides;
+            const b = fullTurn * (side + 1) / sides;
+            point(row, a);
+            point(row + 1, a);
+            point(row + 1, b);
+            point(row, a);
+            point(row + 1, b);
+            point(row, b);
+          }
+        }
+      }
+
+      function needle(start, tip, breadth, color) {
+        const along = unit(subtract(tip, start));
+        const side = scale(unit(cross(along, [0, 1, 0])), breadth);
+        const middle = mix(start, tip, .29);
+        const a = add(middle, side);
+        const b = add(middle, scale(side, -1));
+        const ridge = add(middle, scale(unit(cross(side, along)), breadth * .8));
+        face(start, a, ridge, color, .12);
+        face(ridge, a, tip, color, .13);
+        face(start, ridge, b, color, .12);
+        face(b, ridge, tip, color, .13);
+      }
+
+      function sprig(start, tip, vigor, tint) {
+        tube(start, tip, .010 * vigor, .002, [.26, .36, .23]);
+        const along = unit(subtract(tip, start));
+        const u = unit(cross(along, [0, 1, 0]));
+        const v = cross(u, along);
+        for (let index = 0; index < 29; index++) {
+          const t = .04 + .95 * index / 28;
+          const angle = index * 2.4 + random() * .44;
+          const spoke = add(scale(u, Math.cos(angle)), scale(v, Math.sin(angle) * .68));
+          const root = mix(start, tip, t);
+          const length = vigor * (.082 + random() * .073) * (1 - t * .44);
+          const end = add(root, scale(add(spoke, scale(along, .72)), length));
+          const color = scale(pine[(tint + Math.floor(random() * pine.length)) % pine.length], .83 + random() * .32);
+          needle(root, end, length * .103, color);
+        }
+      }
+
+      function sphere(center, radius, color) {
+        const profile = Array.from({length: 13}, (_, row) => {
+          const angle = Math.PI * row / 12;
+          return [-Math.cos(angle) * radius, Math.sin(angle) * radius];
+        });
+        lathe(center, profile, color, .56);
+      }
+
+      function hangBauble(hook, radius, color) {
+        const cap = add(hook, [0, -.11, 0]);
+        tube(hook, cap, .0045, .0045, gold, .38);
+        tube(cap, add(cap, [0, -.036, 0]), radius * .26, radius * .30, gold, .56);
+        sphere(add(cap, [0, -radius - .024, 0]), radius, color);
+      }
+
+      function hangSnowflake(hook, radius) {
+        const origin = add(hook, [0, -.09 - radius, .025]);
+        const porcelain = [.82, .88, .82];
+        tube(hook, add(origin, [0, radius, 0]), .004, .004, gold);
+        for (let side = 0; side < 6; side++) {
+          const angle = Math.PI / 2 + fullTurn * side / 6;
+          const ray = [Math.cos(angle), Math.sin(angle), .035 * Math.sin(angle)];
+          tube(origin, add(origin, scale(ray, radius)), .012, .008, porcelain, .24);
+          const fork = add(origin, scale(ray, radius * .54));
+          for (const offset of [-.64, .64]) {
+            const end = add(fork, [Math.cos(angle + offset) * radius * .37, Math.sin(angle + offset) * radius * .37, 0]);
+            tube(fork, end, .009, .006, porcelain, .24);
+          }
+        }
+      }
+
+      function hangIcicle(hook) {
+        tube(hook, add(hook, [0, -.071, 0]), .004, .004, gold, .37);
+        lathe(add(hook, [0, -.23, 0]), [
+          [-.085, .001], [-.033, .013], [.031, .025], [.068, .032],
+          [.095, .033], [.114, .027], [.156, .024], [.16, .012]
+        ], [.76, .69, .48], .48, 10);
+      }
+
+      tube([0, -1.99, 0], [.015, 1.62, 0], .056, .015, wood);
+      const planter = [0, -1.99, 0];
+      lathe(planter, [[-.03, 0], [-.03, .265], [.005, .295], [.29, .355], [.34, .368]], [.54, .36, .28], .13, 24);
+      lathe(planter, [[.30, .354], [.32, .387], [.39, .393], [.414, .377], [.414, .319]], [.64, .46, .36], .2, 24);
+      lathe(planter, [[.373, .315], [.379, .316], [.380, 0]], [.22, .16, .11], .03, 24);
+
+      let decoration = 0;
+      const tierCount = 12;
+      for (let tier = 0; tier < tierCount; tier++) {
+        const level = tier / tierCount;
+        const y = 1.49 - level * 2.72;
+        const lowerSkirt = Math.max(0, (level - .73) / .27);
+        const reach = .20 + 1.29 * level ** .86 - .26 * lowerSkirt ** 2;
+        const count = tier < 2 ? 5 : 7;
+        const facing = [];
+
+        for (let index = 0; index < count; index++) {
+          const angle = index * fullTurn / count + tier * 1.92 + random() * .36;
+          const radial = [Math.cos(angle), 0, Math.sin(angle)];
+          const lateral = [-radial[2], 0, radial[0]];
+          const base = [0, y + (random() - .5) * .096, 0];
+          const droop = (.07 + random() * .125) * (1 - lowerSkirt * .47);
+          const tip = add(base, add(scale(radial, reach * (.8 + random() * .26)), [0, -droop, 0]));
+          tube(base, tip, .014 + level * .014, .004, wood);
+
+          for (let twig = 0; twig < 8; twig++) {
+            const t = .21 + twig * .107;
+            const root = mix(base, tip, t);
+            const side = twig % 2 ? 1 : -1;
+            const span = (.09 + level * .24) * (1 - t * .46) * (.77 + random() * .45) * (1 - lowerSkirt * .24);
+            const branchlet = add(root, add(scale(radial, span * .8), add(scale(lateral, side * span), [0, (random() - .48) * span * .61, 0])));
+            sprig(root, branchlet, (.71 + level * .42) * (.84 + random() * .28), twig % 3);
+          }
+          sprig(mix(base, tip, .68), add(tip, add(scale(radial, .07), [0, .025, 0])), .7 + level * .4, 2);
+          const lift = mix(base, tip, .33);
+          sprig(lift, add(lift, add(scale(radial, .05 + level * .068), [0, .10 + level * .10, 0])), .72 + level * .17, 1);
+          if (radial[2] > -.10) facing.push({tip, radial});
+        }
+
+        facing.sort((a, b) => a.tip[0] - b.tip[0]);
+        if (tier > 0 && facing.length) {
+          const count = tier > 3 && tier % 3 !== 1 ? 2 : 1;
+          for (let index = 0; index < count; index++) {
+            const favorLeft = (tier + index) % 2 === 0;
+            const branch = facing[favorLeft ? 0 : facing.length - 1];
+            const distance = .69 + random() * .25;
+            const hook = mix([0, y, 0], branch.tip, distance);
+            hook[2] += .055 + level * .13;
+            if (decoration % 9 === 5) hangSnowflake(hook, .082 + level * .041);
+            else if (decoration % 9 === 7) hangIcicle(hook);
+            else hangBauble(hook, .053 + level * .049 + random() * .025, baubles[decoration % baubles.length]);
+            decoration++;
+          }
+        }
+      }
+
+      lathe([.01, 1.52, 0], [
+        [0, .042], [.10, .037], [.13, .056], [.18, .044], [.22, .037],
+        [.25, .085], [.31, .105], [.37, .076], [.42, .03],
+        [.45, .053], [.50, .039], [.52, .022], [.73, .004], [.75, .001]
+      ], gold, .61, 20);
+
+      const modelBuffer = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, modelBuffer);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(mesh), gl.STATIC_DRAW);
+      const modelCount = mesh.length / 10;
+      const ribbonBuffer = gl.createBuffer();
+      const cream = [1, .82, .54];
+      const neutral = [0, 1, 0];
+      canvas.dataset.renderer = "webgl";
+
+      function bind(buffer) {
+        gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+        attributes.forEach((attribute, index) => {
+          gl.vertexAttribPointer(attribute, index === 3 ? 1 : 3, gl.FLOAT, false, 40, index * 12);
+        });
+      }
+
+      function ribbon(head, breadth, brightness) {
+        const start = Math.max(0, head - .63);
+        const end = Math.min(1, head);
+        const strip = [];
+        if (start >= end) return strip;
+        const segments = Math.max(2, Math.ceil((end - start) * 170));
+        for (let index = 0; index <= segments; index++) {
+          const t = start + (end - start) * index / segments;
+          const angle = -.65 + fullTurn * 3.0 * t;
+          const radius = .19 + 1.39 * (1 - t) ** .91;
+          const p = [Math.cos(angle) * radius, -1.36 + t * 2.95, Math.sin(angle) * radius];
+          const opacity = Math.max(0, 1 - (head - t) / .63) ** 1.45 * brightness;
+          const size = breadth * (.58 + opacity * .42);
+          vertex(strip, add(p, [0, size, 0]), neutral, cream, opacity);
+          vertex(strip, add(p, [0, -size, 0]), neutral, cream, opacity);
+        }
+        return strip;
+      }
+
+      function draw(seconds, head) {
+        if (gl.isContextLost()) return;
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        gl.enable(gl.DEPTH_TEST);
+        gl.uniform1f(aspect, canvas.width / canvas.height);
+        gl.uniform1f(yaw, -.08 + Math.sin(seconds * .62) * .32);
+        gl.uniform1i(lightRibbon, 0);
+        bind(modelBuffer);
+        gl.drawArrays(gl.TRIANGLES, 0, modelCount);
+
+        gl.uniform1i(lightRibbon, 1);
+        gl.enable(gl.BLEND);
+        gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+        gl.depthMask(false);
+        bind(ribbonBuffer);
+        for (const [breadth, brightness] of [[.024, .16], [.008, .77]]) {
+          const strip = ribbon(head, breadth, brightness);
+          gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(strip), gl.DYNAMIC_DRAW);
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, strip.length / 10);
+        }
+        gl.depthMask(true);
+        gl.disable(gl.BLEND);
+      }
+      return {draw};
+    }
+
+    const tree = document.querySelector("#christmas-tree");
+    const scene = createTreeScene(tree);
+    const treeContext = scene ? null : tree.getContext("2d");
+    const lightToggle = document.querySelector("#light-toggle");
+    const lightLabel = document.querySelector("#light-label");
+
+    if (scene || treeContext) {
+      const width = 480;
+      const height = 620;
+      const center = width / 2;
+      const turn = Math.PI * 2;
+      const backdrop = document.createElement("canvas");
+      const foliage = document.createElement("canvas");
+      const needles = ["#658575", "#759786", "#87a895", "#9ab6a2", "#acc4ad"];
+      const ornaments = [
+        ["#d6a68f", "#ad7764", "#694a3f"],
+        ["#eddfbe", "#c3ac87", "#79664f"]
+      ];
+      let frame = 0;
+      let previousTime = null;
+      let elapsed = reducedMotion.matches ? 3650 : 650;
+      let playing = false;
+
+      function randomSource(seed) {
+        return () => {
+          seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+          return seed / 4294967296;
+        };
+      }
+
+      function glow(context, x, y, radius, color) {
+        const tint = context.createRadialGradient(x, y, 0, x, y, radius);
+        tint.addColorStop(0, color);
+        tint.addColorStop(1, "transparent");
+        context.fillStyle = tint;
+        context.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+      }
+
+      function dot(context, x, y, radius, color) {
+        context.fillStyle = color;
+        context.beginPath();
+        context.arc(x, y, radius, 0, turn);
+        context.fill();
+      }
+
+      function drawBackdrop(context) {
+        const random = randomSource(5026);
+        const sky = context.createLinearGradient(0, 0, 0, height);
+        sky.addColorStop(0, "#0d1a18");
+        sky.addColorStop(.7, "#172c24");
+        sky.addColorStop(1, "#23372c");
+        context.fillStyle = sky;
+        context.fillRect(0, 0, width, height);
+        glow(context, center, 302, 274, "#63826b24");
+        glow(context, center, 537, 180, "#c2a26b13");
+
+        for (let index = 0; index < 150; index++) {
+          const x = random() * width;
+          const y = 23 + random() * 512;
+          const alpha = .09 + random() * .34;
+          dot(context, x, y, .35 + random() * 1.25, `rgba(232, 222, 183, ${alpha})`);
+        }
+
+        context.fillStyle = "#69806c1d";
+        context.beginPath();
+        context.moveTo(0, 541);
+        context.bezierCurveTo(113, 501, 319, 550, width, 513);
+        context.lineTo(width, height);
+        context.lineTo(0, height);
+        context.fill();
+        context.fillStyle = "#87968013";
+        context.beginPath();
+        context.moveTo(0, 571);
+        context.bezierCurveTo(132, 540, 322, 583, width, 553);
+        context.lineTo(width, height);
+        context.lineTo(0, height);
+        context.fill();
+
+        context.save();
+        context.translate(center, 556);
+        context.scale(1, .18);
+        glow(context, 0, 0, 194, "#091511c7");
+        context.restore();
+      }
+
+      function drawFoliage(context) {
+        const random = randomSource(12824);
+        const decorationRandom = randomSource(935);
+        const hooks = [];
+        const trunk = context.createLinearGradient(center - 9, 0, center + 10, 0);
+        trunk.addColorStop(0, "#2d2620");
+        trunk.addColorStop(.52, "#67503a");
+        trunk.addColorStop(1, "#382f25");
+        context.fillStyle = trunk;
+        context.beginPath();
+        context.moveTo(center - 10, 542);
+        context.quadraticCurveTo(center - 5, 355, center - 1.2, 106);
+        context.lineTo(center + 1.2, 106);
+        context.quadraticCurveTo(center + 4, 355, center + 9, 541);
+        context.quadraticCurveTo(center, 545, center - 10, 542);
+        context.fill();
+        const planter = context.createLinearGradient(center - 37, 0, center + 37, 0);
+        planter.addColorStop(0, "#8c6553");
+        planter.addColorStop(.38, "#a87b63");
+        planter.addColorStop(1, "#5e4339");
+        context.fillStyle = planter;
+        context.beginPath();
+        context.moveTo(center - 36, 515);
+        context.lineTo(center - 28, 553);
+        context.quadraticCurveTo(center, 561, center + 28, 553);
+        context.lineTo(center + 36, 515);
+        context.closePath();
+        context.fill();
+        context.fillStyle = "#ac846e";
+        context.beginPath();
+        context.ellipse(center, 515, 36, 8, 0, 0, turn);
+        context.fill();
+        context.fillStyle = "#51392d";
+        context.beginPath();
+        context.ellipse(center, 514, 29, 4, 0, 0, turn);
+        context.fill();
+        context.fillStyle = trunk;
+        context.fillRect(center - 5, 505, 10, 10);
+        context.lineCap = "round";
+
+        for (let tier = 13; tier >= 0; tier--) {
+          const level = tier / 13;
+          const rootX = center + Math.sin(tier * .7) * (2 + level * 4);
+          const rootY = 105 + level * 362;
+          const lowerSkirt = Math.max(0, (level - .73) / .27);
+          const reach = 10 + Math.pow(level, .9) * (tier % 3 === 1 ? 145 : 159) - 22 * lowerSkirt ** 2;
+          const branches = [];
+
+          for (let index = 0; index < 7; index++) {
+            const angle = (index / 7) * turn + tier * 2.4 + random() * .24;
+            const depth = Math.sin(angle);
+            branches.push({
+              x: rootX + Math.cos(angle) * reach * (.83 + random() * .19),
+              y: rootY + 8 + level * 17 - lowerSkirt * 9 + depth * (4 + level * 7),
+              depth
+            });
+          }
+
+          branches.sort((a, b) => a.depth - b.depth);
+          if (tier > 1 && tier !== 11) {
+            const visibleTips = branches.filter(branch => branch.depth > .18 && Math.abs(branch.x - rootX) > reach * .36);
+            const tip = visibleTips[Math.floor(decorationRandom() * visibleTips.length)];
+            if (tip) {
+              const place = .58 + decorationRandom() * .23;
+              hooks.push({
+                x: rootX + (tip.x - rootX) * place,
+                y: rootY + (tip.y - rootY) * place + 4
+              });
+            }
+          }
+
+          for (const branch of branches) {
+            const spread = 4 + level * 9;
+            const middleX = rootX + (branch.x - rootX) * .56;
+            const facingCamera = branch.depth > -.2;
+
+            const branchTint = context.createLinearGradient(rootX, rootY - 12, branch.x, branch.y);
+            branchTint.addColorStop(0, facingCamera ? "#45675a" : "#364f45");
+            branchTint.addColorStop(.56, facingCamera ? "#658b76" : "#547465");
+            branchTint.addColorStop(1, facingCamera ? "#90ad97" : "#729280");
+            context.fillStyle = branchTint;
+            context.beginPath();
+            context.moveTo(rootX, rootY - 12);
+            context.quadraticCurveTo(middleX, rootY - spread * .54, branch.x, branch.y);
+            context.quadraticCurveTo(middleX, branch.y + spread * .16, rootX, rootY + spread * .64);
+            context.fill();
+
+            for (let index = 0; index < 24; index++) {
+              const progress = .13 + random() * .87;
+              const x = rootX + (branch.x - rootX) * progress;
+              const y = rootY - 7 + (branch.y - rootY + 7) * progress ** 1.55;
+              const tuft = Math.sin(Math.PI * progress) * spread;
+              const side = random() < .53 ? -1 : 1;
+              const color = Math.floor(random() * (facingCamera ? needles.length : 3));
+              context.strokeStyle = needles[color];
+              context.globalAlpha = .4 + random() * .45;
+              context.lineWidth = .42 + random() * .96;
+              context.beginPath();
+              context.moveTo(x, y + (random() - .5) * 5);
+              context.lineTo(x + (branch.x - rootX) * (.02 + random() * .09), y + side * (2 + random() * tuft));
+              context.stroke();
+            }
+            context.globalAlpha = 1;
+          }
+        }
+
+        for (const [index, {x, y}] of hooks.entries()) {
+          const radius = 2.6 + decorationRandom() * 2.5;
+          const colors = ornaments[index % ornaments.length];
+          const glass = context.createRadialGradient(x - radius * .37, y - radius * .47, 0, x, y, radius);
+          glass.addColorStop(0, colors[0]);
+          glass.addColorStop(.43, colors[1]);
+          glass.addColorStop(1, colors[2]);
+          context.fillStyle = "#c0a276";
+          context.fillRect(x - radius * .26, y - radius - 1.4, radius * .52, 2.2);
+          dot(context, x, y, radius, glass);
+          dot(context, x - radius * .33, y - radius * .39, .55 + radius * .08, "#fff0ceac");
+        }
+      }
+
+      function drawStar(context, seconds) {
+        const y = 89;
+        const shine = .10 + .025 * Math.sin(seconds * 2.1);
+        glow(context, center, y, 44, `rgba(239, 203, 143, ${shine})`);
+
+        const corners = Array.from({length: 10}, (_, index) => {
+          const angle = index * Math.PI / 5 - Math.PI / 2;
+          const radius = index % 2 ? 7 : 17;
+          return [center + Math.cos(angle) * radius, y + Math.sin(angle) * radius];
+        });
+        for (let index = 0; index < corners.length; index++) {
+          context.beginPath();
+          context.moveTo(center, y);
+          context.lineTo(...corners[index]);
+          context.lineTo(...corners[(index + 1) % corners.length]);
+          context.closePath();
+          context.fillStyle = index % 2 ? "#b99865" : "#ecd8ae";
+          context.fill();
+        }
+        dot(context, center, y, 1.6, "#fff5d3");
+      }
+
+      function ribbonPoint(progress) {
+        const angle = progress * turn * 3.3 - .65;
+        const depth = Math.sin(angle);
+        const radius = 9 + 181 * (1 - progress) ** .88;
+        return {
+          x: center + Math.cos(angle) * radius,
+          y: 490 - progress * 384 + depth * (5 + 12 * (1 - progress)),
+          depth
+        };
+      }
+
+      function drawRibbon(context, head, front) {
+        const length = .68;
+        const start = Math.max(0, head - length);
+        const end = Math.min(1, head);
+        if (start >= end) return;
+
+        const first = ribbonPoint(start);
+        const last = ribbonPoint(end);
+        const tint = context.createLinearGradient(0, first.y, 0, last.y);
+        const brightness = front ? .82 : .37;
+        for (const stop of [0, .45, .75, 1]) {
+          const progress = start + (end - start) * stop;
+          const fade = Math.max(0, 1 - (head - progress) / length);
+          tint.addColorStop(stop, `rgba(242, 215, 165, ${brightness * fade ** 1.24})`);
+        }
+
+        context.save();
+        context.lineCap = "round";
+        context.lineJoin = "round";
+        context.strokeStyle = tint;
+        context.beginPath();
+        const segments = Math.max(2, Math.ceil((end - start) * 220));
+        let drawing = false;
+        for (let index = 0; index <= segments; index++) {
+          const point = ribbonPoint(start + (end - start) * index / segments);
+          const visible = (point.depth >= 0) === front;
+          if (drawing || visible) {
+            if (drawing) context.lineTo(point.x, point.y);
+            else context.moveTo(point.x, point.y);
+          }
+          drawing = visible;
+        }
+        context.lineWidth = 5;
+        context.globalAlpha = .11;
+        context.stroke();
+        context.lineWidth = front ? 1.65 : 1.18;
+        context.globalAlpha = 1;
+        context.stroke();
+
+        if (head <= 1 && (last.depth >= 0) === front) {
+          dot(context, last.x, last.y, 1.2, front ? "#f4dfb9" : "#b5a080");
+        }
+        context.restore();
+      }
+
+      function renderTree() {
+        const seconds = elapsed / 1000;
+        const head = ((seconds / 6.6) % 1) * 1.37;
+        if (scene) {
+          scene.draw(seconds, head);
+          return;
+        }
+        treeContext.drawImage(backdrop, 0, 0, width, height);
+        drawRibbon(treeContext, head, false);
+        treeContext.drawImage(foliage, 0, 0, width, height);
+
+        for (const bulb of bulbs) {
+          const alpha = .31 + .31 * (1 + Math.sin(seconds * bulb.speed + bulb.phase)) / 2;
+          glow(treeContext, bulb.x, bulb.y, bulb.radius * 3, `rgba(230, 197, 136, ${alpha * .26})`);
+          dot(treeContext, bulb.x, bulb.y, bulb.radius, `rgba(244, 223, 178, ${alpha})`);
+        }
+        drawRibbon(treeContext, head, true);
+        drawStar(treeContext, seconds);
+      }
+
+      function resizeTree() {
+        const scale = tree.getBoundingClientRect().width * Math.min(devicePixelRatio, 2) / width;
+        const pixelWidth = Math.max(1, Math.round(width * scale));
+        const pixelHeight = Math.max(1, Math.round(height * scale));
+        if (tree.width === pixelWidth && tree.height === pixelHeight && (scene || backdrop.width === pixelWidth)) {
+          renderTree();
+          return;
+        }
+
+        if (scene) {
+          tree.width = pixelWidth;
+          tree.height = pixelHeight;
+          renderTree();
+          return;
+        }
+
+        for (const layer of [tree, backdrop, foliage]) {
+          layer.width = pixelWidth;
+          layer.height = pixelHeight;
+          layer.getContext("2d").setTransform(pixelWidth / width, 0, 0, pixelHeight / height, 0, 0);
+        }
+        drawBackdrop(backdrop.getContext("2d"));
+        drawFoliage(foliage.getContext("2d"));
+        renderTree();
+      }
+
+      function animateTree(now) {
+        if (previousTime !== null) elapsed += Math.min(50, now - previousTime);
+        previousTime = now;
+        renderTree();
+        frame = requestAnimationFrame(animateTree);
+      }
+
+      function setTreeMotion(enabled) {
+        playing = enabled;
+        cancelAnimationFrame(frame);
+        previousTime = null;
+        lightToggle.setAttribute("aria-pressed", String(enabled));
+        lightLabel.textContent = enabled ? "暂停动画" : "播放动画";
+        if (enabled) frame = requestAnimationFrame(animateTree);
+      }
+
+      const lightsRandom = randomSource(2512);
+      const bulbs = Array.from({length: 31}, () => {
+        const level = .055 + lightsRandom() * .945;
+        return {
+          x: center + (lightsRandom() * 2 - 1) * (5 + level * 105),
+          y: 110 + level * 386,
+          radius: .48 + lightsRandom() * .72,
+          speed: 1.05 + lightsRandom() * 1.9,
+          phase: lightsRandom() * turn
+        };
+      });
+      resizeTree();
+      new ResizeObserver(resizeTree).observe(tree);
+      window.addEventListener("resize", resizeTree);
+      lightToggle.hidden = false;
+      setTreeMotion(!reducedMotion.matches);
+      reducedMotion.addEventListener("change", event => setTreeMotion(!event.matches));
+      lightToggle.addEventListener("click", () => setTreeMotion(!playing));
+    }
+
+    const copyButton = document.querySelector("#copy");
+    const status = document.querySelector(".status");
+    const copyDialog = document.querySelector("#copy-dialog");
+    const copyText = document.querySelector("#copy-text");
+    const blessing = `${document.querySelector("#greeting").textContent}！\n${document.querySelector(".wish").innerText}`;
+    let statusTimer;
+
+    copyButton.addEventListener("click", async () => {
+      clearTimeout(statusTimer);
+      status.textContent = "";
+      try {
+        await navigator.clipboard.writeText(blessing);
+        status.textContent = "祝福已复制";
+        statusTimer = setTimeout(() => { status.textContent = ""; }, 3500);
+      } catch {
+        copyText.value = blessing;
+        copyDialog.showModal();
+        copyText.select();
+      }
+    });
+  </script>
+</body>
+</html>
